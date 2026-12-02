@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Pressure Is Rising</title>
+  <style>
+    :root {
+      --bg: #0a0a0c;
+      --magma-cool: #1a3a4a;
+      --magma-mid: #c45c26;
+      --magma-hot: #ff3c1a;
+      --glow: #ff6b35;
+      --text: #e8e4df;
+      --muted: #8a857c;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 50% 70%, #1a1210 0%, var(--bg) 70%);
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* subtle ambient particles */
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: var(--glow);
+      border-radius: 50%;
+      opacity: 0.3;
+      animation: float linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      10% { opacity: 0.4; }
+      90% { opacity: 0.2; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 520px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: clamp(1.4rem, 5vw, 1.9rem);
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+    }
+
+    /* volcano area */
+    .volcano-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto 2.2rem;
+      aspect-ratio: 1 / 1.05;
+    }
+
+    .volcano-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 40px rgba(255, 70, 20, 0.25));
+    }
+
+    /* pressure gauge */
+    .gauge {
+      position: absolute;
+      right: 4%;
+      top: 28%;
+      width: 14px;
+      height: 42%;
+      background: rgba(255,255,255,0.06);
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.12);
+      overflow: hidden;
+    }
+
+    .gauge-fill {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(to top, #1a3a4a, #c45c26, #ff3c1a);
+      transition: height 1.2s ease-out;
+      border-radius: 0 0 6px 6px;
+    }
+
+    .gauge-label {
+      position: absolute;
+      right: -2px;
+      top: -22px;
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      transform: rotate(-90deg);
+      transform-origin: right center;
+      white-space: nowrap;
+    }
+
+    /* countdown */
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      margin-bottom: 1.8rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 64px;
+    }
+
+    .time-value {
+      font-size: clamp(1.8rem, 7vw, 2.4rem);
+      font-weight: 300;
+      line-height: 1;
+      color: var(--text);
+    }
+
+    .time-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+
+    /* status line */
+    .status {
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      color: #c9b8a8;
+      min-height: 1.4em;
+      transition: opacity 0.6s ease;
+    }
+
+    .status.critical {
+      color: #ff8c5a;
+    }
+
+    /* final state */
+    .final-message {
+      display: none;
+      font-size: 1.4rem;
+      letter-spacing: 0.06em;
+      color: #ffd4b8;
+      margin-top: 1rem;
+    }
+
+    /* micro tremor */
+    .tremor {
+      animation: none;
+    }
+
+    @keyframes tremor {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-0.6px, 0.4px); }
+      40% { transform: translate(0.5px, -0.5px); }
+      60% { transform: translate(-0.4px, 0.3px); }
+      80% { transform: translate(0.3px, -0.2px); }
+    }
+
+    /* responsive tweaks */
+    @media (max-width: 480px) {
+      .countdown {
+        gap: 0.8rem;
+      }
+      .time-block {
+        min-width: 52px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="particles" id="particles"></div>
+
+  <div class="container tremor" id="main">
+    <h1>The Pressure Is Rising</h1>
+    <div class="subtitle">Internal Monitoring</div>
+
+    <div class="volcano-wrap">
+      <!-- SVG volcano -->
+      <svg class="volcano-svg" viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="magmaGrad" cx="50%" cy="80%" r="70%">
+            <stop offset="0%" stop-color="#ff8c42" stop-opacity="1"/>
+            <stop offset="35%" stop-color="#e85d04" stop-opacity="0.95"/>
+            <stop offset="70%" stop-color="#9a3412" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#1c1917" stop-opacity="0.8"/>
+          </radialGradient>
+          <linearGradient id="mtnGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#2a2522"/>
+            <stop offset="60%" stop-color="#1a1715"/>
+            <stop offset="100%" stop-color="#0c0b0a"/>
+          </linearGradient>
+          <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+            <feMerge>
+              <feMergeNode in="coloredBlur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+          <filter id="strongGlow" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="12" result="coloredBlur"/>
+            <feMerge>
+              <feMergeNode in="coloredBlur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- mountain body - more dramatic shape -->
+        <path d="M 30 390 
+                 L 95 240 
+                 L 145 175 
+                 L 175 155 
+                 L 200 148 
+                 L 225 155 
+                 L 255 175 
+                 L 305 240 
+                 L 370 390 
+                 Z" 
+              fill="url(#mtnGrad)" 
+              stroke="#3a342e" 
+              stroke-width="1.5"/>
+
+        <!-- crater rim highlight -->
+        <path d="M 145 175 Q 200 148 255 175" 
+              fill="none" 
+              stroke="#4a433c" 
+              stroke-width="4"
+              stroke-linecap="round"/>
+
+        <!-- inner crater shadow -->
+        <ellipse cx="200" cy="178" rx="48" ry="12" fill="rgba(0,0,0,0.45)"/>
+
+        <!-- magma chamber clip -->
+        <clipPath id="chamberClip">
+          <ellipse cx="200" cy="270" rx="72" ry="100"/>
+        </clipPath>
+
+        <!-- chamber glass / outline -->
+        <ellipse cx="200" cy="270" rx="72" ry="100" 
+                 fill="rgba(15,12,10,0.55)" 
+                 stroke="rgba(255,180,120,0.12)" 
+                 stroke-width="1.5"/>
+
+        <!-- magma fill -->
+        <g clip-path="url(#chamberClip)">
+          <rect id="magma" x="128" y="370" width="144" height="20" 
+                fill="url(#magmaGrad)" 
+                filter="url(#softGlow)"
+                style="transition: height 1.6s cubic-bezier(0.22, 1, 0.36, 1), y 1.6s cubic-bezier(0.22, 1, 0.36, 1);"/>
+          
+          <!-- bubbles -->
+          <circle cx="170" cy="310" r="4" fill="rgba(255,200,120,0.4)">
+            <animate attributeName="cy" values="340;250;340" dur="5s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.15;0.55;0.15" dur="5s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="220" cy="300" r="3.2" fill="rgba(255,170,90,0.35)">
+            <animate attributeName="cy" values="330;240;330" dur="4.2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.2s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="195" cy="320" r="2.5" fill="rgba(255,220,150,0.3)">
+            <animate attributeName="cy" values="350;260;350" dur="6s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="185" cy="290" r="2" fill="rgba(255,190,100,0.25)">
+            <animate attributeName="cy" values="320;230;320" dur="3.5s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+
+        <!-- heat shimmer above crater -->
+        <path d="M 170 145 Q 200 120 230 145" fill="none" stroke="rgba(255,140,60,0.18)" stroke-width="2">
+          <animate attributeName="d" 
+                   values="M 170 145 Q 200 120 230 145; M 170 142 Q 200 112 230 142; M 170 145 Q 200 120 230 145" 
+                   dur="2.8s" repeatCount="indefinite"/>
+        </path>
+        <path d="M 180 138 Q 200 125 220 138" fill="none" stroke="rgba(255,160,80,0.12)" stroke-width="1.5">
+          <animate attributeName="d" 
+                   values="M 180 138 Q 200 125 220 138; M 180 135 Q 200 118 220 135; M 180 138 Q 200 125 220 138" 
+                   dur="3.4s" repeatCount="indefinite"/>
+        </path>
+      </svg>
+
+      <!-- pressure gauge -->
+      <div class="gauge">
+        <div class="gauge-label">PRESSURE</div>
+        <div class="gauge-fill" id="gaugeFill" style="height: 0%"></div>
+      </div>
+    </div>
+
+    <div class="countdown" id="countdown">
+      <div class="time-block">
+        <div class="time-value" id="days">00</div>
+        <div class="time-label">Days</div>
+      </div>
+      <div class="time-block">
+        <div class="time-value" id="hours">00</div>
+        <div class="time-label">Hours</div>
+      </div>
+      <div class="time-block">
+        <div class="time-value" id="minutes">00</div>
+        <div class="time-label">Min</div>
+      </div>
+      <div class="time-block">
+        <div class="time-value" id="seconds">00</div>
+        <div class="time-label">Sec</div>
+      </div>
+    </div>
+
+    <div class="status" id="status">Containment stable</div>
+    <div class="final-message" id="finalMsg">Welcome home.</div>
+  </div>
+
+  <script>
+    // Target: 25 Dec 2026, 22:00 Gulf Standard Time (UTC+4)
+    // = 25 Dec 2026, 18:00 UTC
+    const targetDate = new Date(Date.UTC(2026, 11, 25, 18, 0, 0));
+
+    // For testing you can temporarily override:
+    // const targetDate = new Date(Date.now() + 1000 * 60 * 2); // 2 min from now
+
+    const magma = document.getElementById('magma');
+    const gaugeFill = document.getElementById('gaugeFill');
+    const statusEl = document.getElementById('status');
+    const finalMsg = document.getElementById('finalMsg');
+    const main = document.getElementById('main');
+    const countdownEl = document.getElementById('countdown');
+
+    const daysEl = document.getElementById('days');
+    const hoursEl = document.getElementById('hours');
+    const minutesEl = document.getElementById('minutes');
+    const secondsEl = document.getElementById('seconds');
+
+    // Visual progress is mapped so there is already a glowing pool
+    // and it accelerates in feel toward the end.
+    // Real time still counts down accurately to the target.
+    const startDate = new Date(Date.UTC(2026, 11, 2, 8, 0, 0)); // ~ Dec 2
+    const totalMs = targetDate - startDate;
+
+    const statusMessages = [
+      { max: 0.25, text: "Containment stable" },
+      { max: 0.45, text: "Pressure rising" },
+      { max: 0.65, text: "Tremors increasing" },
+      { max: 0.80, text: "Heat signatures intensifying" },
+      { max: 0.92, text: "Approaching critical threshold" },
+      { max: 0.98, text: "Structural integrity under review" },
+      { max: 1.00, text: "Imminent" }
+    ];
+
+    function update() {
+      const now = new Date();
+      const remaining = targetDate - now;
+
+      if (remaining <= 0) {
+        // Final state
+        daysEl.textContent = "00";
+        hoursEl.textContent = "00";
+        minutesEl.textContent = "00";
+        secondsEl.textContent = "00";
+        statusEl.style.display = "none";
+        finalMsg.style.display = "block";
+        magma.setAttribute('y', 175);
+        magma.setAttribute('height', 195);
+        gaugeFill.style.height = "100%";
+        main.style.animation = "tremor 0.12s infinite";
+        return;
+      }
+
+      // Time units
+      const days = Math.floor(remaining / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((remaining % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((remaining % (1000 * 60)) / 1000);
+
+      daysEl.textContent = String(days).padStart(2, '0');
+      hoursEl.textContent = String(hours).padStart(2, '0');
+      minutesEl.textContent = String(minutes).padStart(2, '0');
+      secondsEl.textContent = String(seconds).padStart(2, '0');
+
+      // Progress 0 → 1
+      let progress = 1 - (remaining / totalMs);
+      progress = Math.max(0, Math.min(1, progress));
+
+      // Ease the visual progress so it feels like it's building more urgently later
+      // while still having a visible base pool from day one
+      const visualProgress = Math.pow(progress, 0.72); // slight ease-in
+
+      // Magma height – start with a glowing base, grow to nearly full
+      const minHeight = 28;          // always some molten pool
+      const maxHeight = 195;
+      const height = Math.round(minHeight + visualProgress * (maxHeight - minHeight));
+      const y = 370 - height;
+      magma.setAttribute('height', height);
+      magma.setAttribute('y', y);
+
+      // Gauge
+      gaugeFill.style.height = (Math.max(0.08, visualProgress) * 100) + "%";
+
+      // Status message
+      let msg = statusMessages[0].text;
+      for (const s of statusMessages) {
+        if (progress <= s.max) {
+          msg = s.text;
+          break;
+        }
+      }
+      if (statusEl.textContent !== msg) {
+        statusEl.style.opacity = 0;
+        setTimeout(() => {
+          statusEl.textContent = msg;
+          statusEl.style.opacity = 1;
+          if (progress > 0.9) statusEl.classList.add('critical');
+        }, 300);
+      }
+
+      // Micro tremor intensity
+      if (progress > 0.85) {
+        main.style.animation = "tremor 0.18s infinite";
+      } else if (progress > 0.7) {
+        main.style.animation = "tremor 0.35s infinite";
+      } else {
+        main.style.animation = "none";
+      }
+    }
+
+    // Floating particles
+    function createParticles() {
+      const container = document.getElementById('particles');
+      for (let i = 0; i < 18; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.animationDuration = (8 + Math.random() * 14) + 's';
+        p.style.animationDelay = (Math.random() * 10) + 's';
+        p.style.width = p.style.height = (1.5 + Math.random() * 2.5) + 'px';
+        container.appendChild(p);
+      }
+    }
+
+    createParticles();
+    update();
+    setInterval(update, 1000);
+  </script>
+</body>
+</html>
