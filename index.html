@@ -336,53 +336,160 @@
                  fill="rgba(18,14,12,0.6)" stroke="rgba(255,180,120,0.15)" stroke-width="1.5"/>
 
         <g clip-path="url(#chamberClip)">
+          <!-- Main magma body -->
           <rect id="magma" x="136" y="360" width="128" height="28"
                 fill="url(#magmaGrad)" filter="url(#softGlow)"
                 style="transition: height 0.9s cubic-bezier(0.22,1,0.36,1), y 0.9s cubic-bezier(0.22,1,0.36,1);"/>
 
-          <!-- bubbles - more of them for stronger boiling -->
-          <circle class="bubble" cx="170" cy="310" r="4" fill="rgba(255,200,120,0.45)">
-            <animate attributeName="cy" values="340;245;340" dur="4.2s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="0.15;0.65;0.15" dur="4.2s" repeatCount="indefinite"/>
-            <animate attributeName="r" values="3;5;3" dur="4.2s" repeatCount="indefinite"/>
+          <!-- Brighter secondary layer for internal glow / liquid depth -->
+          <rect id="magmaHighlight" x="148" y="360" width="104" height="20"
+                fill="url(#magmaGrad)" opacity="0.45" filter="url(#softGlow)"
+                style="transition: height 0.9s cubic-bezier(0.22,1,0.36,1), y 0.9s cubic-bezier(0.22,1,0.36,1);"/>
+
+          <!-- Wavy liquid surface (sits on top of magma) -->
+          <path id="magmaSurface" fill="rgba(255,160,60,0.55)" filter="url(#softGlow)"
+                d="M 136 360 Q 152 354 168 360 Q 184 366 200 360 Q 216 354 232 360 Q 248 366 264 360 L 264 370 L 136 370 Z"
+                style="transition: d 0.9s cubic-bezier(0.22,1,0.36,1);"/>
+
+          <!-- bubbles - livelier -->
+          <circle class="bubble" cx="170" cy="310" r="4" fill="rgba(255,210,130,0.5)">
+            <animate attributeName="cy" values="340;240;340" dur="3.8s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.15;0.7;0.15" dur="3.8s" repeatCount="indefinite"/>
+            <animate attributeName="r" values="2.8;5.2;2.8" dur="3.8s" repeatCount="indefinite"/>
           </circle>
-          <circle class="bubble" cx="220" cy="300" r="3.5" fill="rgba(255,170,90,0.4)">
-            <animate attributeName="cy" values="330;235;330" dur="3.6s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="0.1;0.6;0.1" dur="3.6s" repeatCount="indefinite"/>
-            <animate attributeName="r" values="2.5;4.5;2.5" dur="3.6s" repeatCount="indefinite"/>
+          <circle class="bubble" cx="220" cy="300" r="3.5" fill="rgba(255,180,90,0.45)">
+            <animate attributeName="cy" values="330;230;330" dur="3.2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.1;0.65;0.1" dur="3.2s" repeatCount="indefinite"/>
+            <animate attributeName="r" values="2.2;4.8;2.2" dur="3.2s" repeatCount="indefinite"/>
           </circle>
-          <circle class="bubble" cx="195" cy="320" r="2.8" fill="rgba(255,220,150,0.35)">
-            <animate attributeName="cy" values="350;250;350" dur="5.1s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="0.1;0.55;0.1" dur="5.1s" repeatCount="indefinite"/>
+          <circle class="bubble" cx="195" cy="320" r="2.8" fill="rgba(255,230,160,0.4)">
+            <animate attributeName="cy" values="350;245;350" dur="4.6s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.1;0.6;0.1" dur="4.6s" repeatCount="indefinite"/>
+            <animate attributeName="r" values="2;4;2" dur="4.6s" repeatCount="indefinite"/>
           </circle>
-          <circle class="bubble" cx="185" cy="290" r="2.2" fill="rgba(255,190,100,0.3)">
-            <animate attributeName="cy" values="320;225;320" dur="3.1s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="0.15;0.5;0.15" dur="3.1s" repeatCount="indefinite"/>
+          <circle class="bubble" cx="185" cy="290" r="2.2" fill="rgba(255,200,110,0.35)">
+            <animate attributeName="cy" values="320;220;320" dur="2.9s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.15;0.55;0.15" dur="2.9s" repeatCount="indefinite"/>
           </circle>
-          <circle class="bubble" cx="205" cy="305" r="3" fill="rgba(255,160,80,0.35)">
-            <animate attributeName="cy" values="335;240;335" dur="4.7s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="0.1;0.6;0.1" dur="4.7s" repeatCount="indefinite"/>
+          <circle class="bubble" cx="205" cy="305" r="3" fill="rgba(255,170,80,0.4)">
+            <animate attributeName="cy" values="335;235;335" dur="4.1s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.1;0.65;0.1" dur="4.1s" repeatCount="indefinite"/>
+            <animate attributeName="r" values="2.3;4.5;2.3" dur="4.1s" repeatCount="indefinite"/>
           </circle>
-          <circle class="bubble" cx="160" cy="295" r="2.5" fill="rgba(255,210,130,0.3)">
-            <animate attributeName="cy" values="325;230;325" dur="3.8s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="0.12;0.5;0.12" dur="3.8s" repeatCount="indefinite"/>
+          <circle class="bubble" cx="160" cy="295" r="2.5" fill="rgba(255,220,140,0.35)">
+            <animate attributeName="cy" values="325;225;325" dur="3.5s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.12;0.55;0.12" dur="3.5s" repeatCount="indefinite"/>
           </circle>
-          <circle class="bubble" cx="230" cy="315" r="2" fill="rgba(255,180,100,0.28)">
-            <animate attributeName="cy" values="345;255;345" dur="5.5s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="0.1;0.45;0.1" dur="5.5s" repeatCount="indefinite"/>
+          <circle class="bubble" cx="230" cy="315" r="2.3" fill="rgba(255,190,100,0.32)">
+            <animate attributeName="cy" values="345;250;345" dur="5.0s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.1;0.5;0.1" dur="5.0s" repeatCount="indefinite"/>
+          </circle>
+          <circle class="bubble" cx="175" cy="280" r="1.8" fill="rgba(255,240,180,0.3)">
+            <animate attributeName="cy" values="310;215;310" dur="2.7s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.7s" repeatCount="indefinite"/>
           </circle>
         </g>
 
-        <!-- overflow lava (hidden until final / splash) -->
-        <g id="overflowLava" opacity="0" style="transition: opacity 0.6s ease;">
-          <path d="M 160 155 Q 145 130 120 145 Q 100 160 95 190" fill="none" stroke="#ff6b35" stroke-width="9" stroke-linecap="round" filter="url(#lavaGlow)" opacity="0.85">
-            <animate attributeName="d" values="M 160 155 Q 145 130 120 145 Q 100 160 95 190; M 160 155 Q 140 125 115 140 Q 90 155 85 185; M 160 155 Q 145 130 120 145 Q 100 160 95 190" dur="2.2s" repeatCount="indefinite"/>
+        <!-- overflow lava - thicker, more viscous looking streams -->
+        <g id="overflowLava" opacity="0" style="transition: opacity 0.5s ease;">
+          <!-- Left heavy stream (outer glow) -->
+          <path d="M 158 152 C 145 135, 125 140, 110 155 C 95 170, 88 195, 85 220"
+                fill="none" stroke="#ff4500" stroke-width="16" stroke-linecap="round" opacity="0.35" filter="url(#lavaGlow)">
+            <animate attributeName="d" values="
+              M 158 152 C 145 135, 125 140, 110 155 C 95 170, 88 195, 85 220;
+              M 158 152 C 142 130, 120 135, 105 152 C 90 168, 82 192, 80 218;
+              M 158 152 C 145 135, 125 140, 110 155 C 95 170, 88 195, 85 220"
+              dur="2.4s" repeatCount="indefinite"/>
           </path>
-          <path d="M 240 155 Q 255 130 280 145 Q 300 160 305 190" fill="none" stroke="#ff8c42" stroke-width="8" stroke-linecap="round" filter="url(#lavaGlow)" opacity="0.8">
-            <animate attributeName="d" values="M 240 155 Q 255 130 280 145 Q 300 160 305 190; M 240 155 Q 260 125 285 140 Q 310 155 315 185; M 240 155 Q 255 130 280 145 Q 300 160 305 190" dur="1.9s" repeatCount="indefinite"/>
+          <!-- Left main stream -->
+          <path d="M 158 152 C 145 135, 125 140, 110 155 C 95 170, 88 195, 85 220"
+                fill="none" stroke="#ff6b35" stroke-width="9" stroke-linecap="round" opacity="0.9" filter="url(#lavaGlow)">
+            <animate attributeName="d" values="
+              M 158 152 C 145 135, 125 140, 110 155 C 95 170, 88 195, 85 220;
+              M 158 152 C 142 130, 120 135, 105 152 C 90 168, 82 192, 80 218;
+              M 158 152 C 145 135, 125 140, 110 155 C 95 170, 88 195, 85 220"
+              dur="2.4s" repeatCount="indefinite"/>
           </path>
-          <path d="M 200 145 Q 195 110 200 85" fill="none" stroke="#ffaa55" stroke-width="7" stroke-linecap="round" filter="url(#lavaGlow)" opacity="0.75">
-            <animate attributeName="d" values="M 200 145 Q 195 110 200 85; M 200 145 Q 205 105 200 80; M 200 145 Q 195 110 200 85" dur="1.6s" repeatCount="indefinite"/>
+          <!-- Left bright core -->
+          <path d="M 158 152 C 147 138, 130 142, 118 155 C 105 168, 98 190, 96 210"
+                fill="none" stroke="#ffaa55" stroke-width="4" stroke-linecap="round" opacity="0.85">
+            <animate attributeName="d" values="
+              M 158 152 C 147 138, 130 142, 118 155 C 105 168, 98 190, 96 210;
+              M 158 152 C 144 133, 126 138, 114 152 C 100 165, 94 188, 92 208;
+              M 158 152 C 147 138, 130 142, 118 155 C 105 168, 98 190, 96 210"
+              dur="2.1s" repeatCount="indefinite"/>
+          </path>
+
+          <!-- Right heavy stream -->
+          <path d="M 242 152 C 255 135, 275 140, 290 155 C 305 170, 312 195, 315 220"
+                fill="none" stroke="#ff4500" stroke-width="15" stroke-linecap="round" opacity="0.35" filter="url(#lavaGlow)">
+            <animate attributeName="d" values="
+              M 242 152 C 255 135, 275 140, 290 155 C 305 170, 312 195, 315 220;
+              M 242 152 C 258 130, 280 135, 295 152 C 310 168, 318 192, 320 218;
+              M 242 152 C 255 135, 275 140, 290 155 C 305 170, 312 195, 315 220"
+              dur="2.2s" repeatCount="indefinite"/>
+          </path>
+          <!-- Right main stream -->
+          <path d="M 242 152 C 255 135, 275 140, 290 155 C 305 170, 312 195, 315 220"
+                fill="none" stroke="#ff8c42" stroke-width="8.5" stroke-linecap="round" opacity="0.9" filter="url(#lavaGlow)">
+            <animate attributeName="d" values="
+              M 242 152 C 255 135, 275 140, 290 155 C 305 170, 312 195, 315 220;
+              M 242 152 C 258 130, 280 135, 295 152 C 310 168, 318 192, 320 218;
+              M 242 152 C 255 135, 275 140, 290 155 C 305 170, 312 195, 315 220"
+              dur="2.2s" repeatCount="indefinite"/>
+          </path>
+          <!-- Right bright core -->
+          <path d="M 242 152 C 253 138, 270 142, 282 155 C 295 168, 302 190, 304 210"
+                fill="none" stroke="#ffcc66" stroke-width="3.8" stroke-linecap="round" opacity="0.85">
+            <animate attributeName="d" values="
+              M 242 152 C 253 138, 270 142, 282 155 C 295 168, 302 190, 304 210;
+              M 242 152 C 256 133, 274 138, 286 152 C 300 165, 306 188, 308 208;
+              M 242 152 C 253 138, 270 142, 282 155 C 295 168, 302 190, 304 210"
+              dur="1.9s" repeatCount="indefinite"/>
+          </path>
+
+          <!-- Center upward plume -->
+          <path d="M 200 148 C 192 120, 208 120, 200 90"
+                fill="none" stroke="#ff4500" stroke-width="14" stroke-linecap="round" opacity="0.3" filter="url(#lavaGlow)">
+            <animate attributeName="d" values="
+              M 200 148 C 192 120, 208 120, 200 90;
+              M 200 148 C 188 115, 212 115, 200 85;
+              M 200 148 C 192 120, 208 120, 200 90"
+              dur="1.7s" repeatCount="indefinite"/>
+          </path>
+          <path d="M 200 148 C 194 125, 206 125, 200 100"
+                fill="none" stroke="#ff9a4a" stroke-width="7" stroke-linecap="round" opacity="0.85" filter="url(#lavaGlow)">
+            <animate attributeName="d" values="
+              M 200 148 C 194 125, 206 125, 200 100;
+              M 200 148 C 190 118, 210 118, 200 95;
+              M 200 148 C 194 125, 206 125, 200 100"
+              dur="1.7s" repeatCount="indefinite"/>
+          </path>
+          <path d="M 200 148 C 196 130, 204 130, 200 110"
+                fill="none" stroke="#ffdd88" stroke-width="3.2" stroke-linecap="round" opacity="0.9">
+            <animate attributeName="d" values="
+              M 200 148 C 196 130, 204 130, 200 110;
+              M 200 148 C 193 124, 207 124, 200 105;
+              M 200 148 C 196 130, 204 130, 200 110"
+              dur="1.5s" repeatCount="indefinite"/>
+          </path>
+
+          <!-- Extra side drips for more chaos -->
+          <path d="M 170 150 C 160 140, 155 155, 148 175"
+                fill="none" stroke="#ff6b35" stroke-width="5" stroke-linecap="round" opacity="0.7" filter="url(#lavaGlow)">
+            <animate attributeName="d" values="
+              M 170 150 C 160 140, 155 155, 148 175;
+              M 170 150 C 158 135, 150 152, 142 172;
+              M 170 150 C 160 140, 155 155, 148 175"
+              dur="1.8s" repeatCount="indefinite"/>
+          </path>
+          <path d="M 230 150 C 240 140, 245 155, 252 175"
+                fill="none" stroke="#ff8c42" stroke-width="5" stroke-linecap="round" opacity="0.7" filter="url(#lavaGlow)">
+            <animate attributeName="d" values="
+              M 230 150 C 240 140, 245 155, 252 175;
+              M 230 150 C 242 135, 250 152, 258 172;
+              M 230 150 C 240 140, 245 155, 252 175"
+              dur="2.0s" repeatCount="indefinite"/>
           </path>
         </g>
 
@@ -464,14 +571,16 @@
     const startDate  = new Date(Date.UTC(2026, 11, 2, 8, 0, 0));
     const totalMs    = targetDate - startDate;
 
-    const magma     = document.getElementById('magma');
-    const statusEl  = document.getElementById('status');
-    const warningEl = document.getElementById('warning');
-    const finalMsg  = document.getElementById('finalMsg');
-    const main      = document.getElementById('main');
-    const volcano   = document.getElementById('volcano');
-    const needle    = document.getElementById('needle');
-    const overflowLava = document.getElementById('overflowLava');
+    const magma          = document.getElementById('magma');
+    const magmaHighlight = document.getElementById('magmaHighlight');
+    const magmaSurface   = document.getElementById('magmaSurface');
+    const statusEl       = document.getElementById('status');
+    const warningEl      = document.getElementById('warning');
+    const finalMsg       = document.getElementById('finalMsg');
+    const main           = document.getElementById('main');
+    const volcano        = document.getElementById('volcano');
+    const needle         = document.getElementById('needle');
+    const overflowLava   = document.getElementById('overflowLava');
 
     const daysEl    = document.getElementById('days');
     const hoursEl   = document.getElementById('hours');
@@ -505,6 +614,31 @@
       needle.style.transform = `rotate(${angle}deg)`;
     }
 
+    // Keep magma body, highlight layer, and wavy surface in sync
+    function setMagmaLevel(height, y) {
+      magma.setAttribute('height', height);
+      magma.setAttribute('y', y);
+
+      // Highlight sits slightly inset and shorter
+      const hH = Math.max(12, height * 0.72);
+      const hY = y + (height - hH) * 0.35;
+      magmaHighlight.setAttribute('height', hH);
+      magmaHighlight.setAttribute('y', hY);
+
+      // Wavy liquid surface at the top of the magma
+      const top = y;
+      const wave = `
+        M 136 ${top}
+        Q 152 ${top - 7} 168 ${top}
+        Q 184 ${top + 7} 200 ${top}
+        Q 216 ${top - 7} 232 ${top}
+        Q 248 ${top + 7} 264 ${top}
+        L 264 ${top + 14}
+        L 136 ${top + 14}
+        Z`;
+      magmaSurface.setAttribute('d', wave);
+    }
+
     let currentProgress = 0;
     let isClicking = false;
     let lastDays = 99;
@@ -525,8 +659,7 @@
         warningEl.classList.remove('show');
 
         // Full eruption visual
-        magma.setAttribute('y', 130);
-        magma.setAttribute('height', 230);
+        setMagmaLevel(230, 130);
         overflowLava.setAttribute('opacity', '1');
         setNeedle(1);
         main.className = "container tremor-extreme";
@@ -569,8 +702,7 @@
       const minH = 32;
       const maxH = 210;
       const height = Math.round(minH + visual * (maxH - minH));
-      magma.setAttribute('height', height);
-      magma.setAttribute('y', 360 - height);
+      setMagmaLevel(height, 360 - height);
 
       // Needle
       setNeedle(visual);
@@ -630,11 +762,10 @@
       // Lava splash — surge magma up high then settle
       const currentH = parseFloat(magma.getAttribute('height')) || 80;
       const splashH = Math.min(240, currentH + 90);
-      magma.setAttribute('height', splashH);
-      magma.setAttribute('y', 360 - splashH);
+      setMagmaLevel(splashH, 360 - splashH);
 
       // Brief overflow flash
-      overflowLava.setAttribute('opacity', '0.85');
+      overflowLava.setAttribute('opacity', '0.9');
 
       setTimeout(() => {
         // Settle back
