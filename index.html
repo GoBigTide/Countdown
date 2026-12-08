@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Countdown</title>
+  <title>Countdown to Massive Eruption</title>
   <style>
     :root {
       --bg: #0a0a0c;
@@ -79,7 +79,7 @@
       font-size: clamp(0.82rem, 3.2vw, 0.95rem);
       letter-spacing: 0.06em;
       color: #c9b8a8;
-      margin-bottom: 2.1rem;
+      margin-bottom: 0.35rem;
       min-height: 1.4em;
       transition: color 0.5s ease, opacity 0.4s ease;
     }
@@ -91,6 +91,27 @@
     .status-line.imminent {
       color: #ff6b35;
       font-weight: 500;
+    }
+
+    .warning-line {
+      display: none;
+      font-size: clamp(0.78rem, 3vw, 0.9rem);
+      letter-spacing: 0.18em;
+      font-weight: 700;
+      color: #ff3b3b;
+      text-transform: uppercase;
+      margin-bottom: 1.4rem;
+      min-height: 1.3em;
+      animation: warningPulse 0.45s ease-in-out infinite;
+    }
+
+    .warning-line.show {
+      display: block;
+    }
+
+    @keyframes warningPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.55; transform: scale(1.04); }
     }
 
     /* volcano area */
@@ -177,10 +198,18 @@
     /* final state */
     .final-message {
       display: none;
-      font-size: 1.35rem;
-      letter-spacing: 0.07em;
-      color: #ffd4b8;
+      font-size: 1.55rem;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+      color: #ff9a6b;
       margin-top: 0.5rem;
+      text-transform: uppercase;
+      animation: finalPulse 1.4s ease-in-out infinite;
+    }
+
+    @keyframes finalPulse {
+      0%, 100% { opacity: 1; text-shadow: 0 0 12px rgba(255, 107, 53, 0.6); }
+      50%      { opacity: 0.75; text-shadow: 0 0 28px rgba(255, 107, 53, 0.9); }
     }
 
     /* page tremor */
@@ -192,6 +221,9 @@
     }
     .tremor-heavy {
       animation: tremorHeavy 0.11s infinite;
+    }
+    .tremor-extreme {
+      animation: tremorExtreme 0.08s infinite;
     }
 
     @keyframes tremorLight {
@@ -215,6 +247,15 @@
       60% { transform: translate(1.3px, -0.9px); }
       75% { transform: translate(-1.1px, 0.8px); }
     }
+    @keyframes tremorExtreme {
+      0%, 100% { transform: translate(0, 0); }
+      10% { transform: translate(-2.8px, 1.9px); }
+      25% { transform: translate(2.5px, -2.2px); }
+      40% { transform: translate(-2.3px, 1.7px); }
+      55% { transform: translate(2.1px, -1.5px); }
+      70% { transform: translate(-1.8px, 1.4px); }
+      85% { transform: translate(1.6px, -1.2px); }
+    }
 
     @media (max-width: 480px) {
       .gauge-wrap {
@@ -235,6 +276,7 @@
   <div class="container" id="main">
     <h1>COUNTDOWN TO ERUPTION</h1>
     <div class="status-line" id="status">STATUS: Pressure stable</div>
+    <div class="warning-line" id="warning">WARNING! WARNING! WARNING!</div>
 
     <div class="volcano-wrap" id="volcano">
       <!-- SVG volcano -->
@@ -255,6 +297,13 @@
             <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
             <feMerge>
               <feMergeNode in="coloredBlur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+          <filter id="lavaGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="6" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
               <feMergeNode in="SourceGraphic"/>
             </feMerge>
           </filter>
@@ -289,23 +338,52 @@
         <g clip-path="url(#chamberClip)">
           <rect id="magma" x="136" y="360" width="128" height="28"
                 fill="url(#magmaGrad)" filter="url(#softGlow)"
-                style="transition: height 1.5s cubic-bezier(0.22,1,0.36,1), y 1.5s cubic-bezier(0.22,1,0.36,1);"/>
+                style="transition: height 0.9s cubic-bezier(0.22,1,0.36,1), y 0.9s cubic-bezier(0.22,1,0.36,1);"/>
 
-          <!-- bubbles -->
-          <circle cx="170" cy="310" r="4" fill="rgba(255,200,120,0.4)">
-            <animate attributeName="cy" values="340;250;340" dur="5s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="0.15;0.55;0.15" dur="5s" repeatCount="indefinite"/>
+          <!-- bubbles - more of them for stronger boiling -->
+          <circle class="bubble" cx="170" cy="310" r="4" fill="rgba(255,200,120,0.45)">
+            <animate attributeName="cy" values="340;245;340" dur="4.2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.15;0.65;0.15" dur="4.2s" repeatCount="indefinite"/>
+            <animate attributeName="r" values="3;5;3" dur="4.2s" repeatCount="indefinite"/>
           </circle>
-          <circle cx="220" cy="300" r="3.2" fill="rgba(255,170,90,0.35)">
-            <animate attributeName="cy" values="330;240;330" dur="4.2s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="0.1;0.5;0.1" dur="4.2s" repeatCount="indefinite"/>
+          <circle class="bubble" cx="220" cy="300" r="3.5" fill="rgba(255,170,90,0.4)">
+            <animate attributeName="cy" values="330;235;330" dur="3.6s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.1;0.6;0.1" dur="3.6s" repeatCount="indefinite"/>
+            <animate attributeName="r" values="2.5;4.5;2.5" dur="3.6s" repeatCount="indefinite"/>
           </circle>
-          <circle cx="195" cy="320" r="2.5" fill="rgba(255,220,150,0.3)">
-            <animate attributeName="cy" values="350;260;350" dur="6s" repeatCount="indefinite"/>
+          <circle class="bubble" cx="195" cy="320" r="2.8" fill="rgba(255,220,150,0.35)">
+            <animate attributeName="cy" values="350;250;350" dur="5.1s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.1;0.55;0.1" dur="5.1s" repeatCount="indefinite"/>
           </circle>
-          <circle cx="185" cy="290" r="2" fill="rgba(255,190,100,0.25)">
-            <animate attributeName="cy" values="320;230;320" dur="3.5s" repeatCount="indefinite"/>
+          <circle class="bubble" cx="185" cy="290" r="2.2" fill="rgba(255,190,100,0.3)">
+            <animate attributeName="cy" values="320;225;320" dur="3.1s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.15;0.5;0.15" dur="3.1s" repeatCount="indefinite"/>
           </circle>
+          <circle class="bubble" cx="205" cy="305" r="3" fill="rgba(255,160,80,0.35)">
+            <animate attributeName="cy" values="335;240;335" dur="4.7s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.1;0.6;0.1" dur="4.7s" repeatCount="indefinite"/>
+          </circle>
+          <circle class="bubble" cx="160" cy="295" r="2.5" fill="rgba(255,210,130,0.3)">
+            <animate attributeName="cy" values="325;230;325" dur="3.8s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.12;0.5;0.12" dur="3.8s" repeatCount="indefinite"/>
+          </circle>
+          <circle class="bubble" cx="230" cy="315" r="2" fill="rgba(255,180,100,0.28)">
+            <animate attributeName="cy" values="345;255;345" dur="5.5s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.1;0.45;0.1" dur="5.5s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+
+        <!-- overflow lava (hidden until final / splash) -->
+        <g id="overflowLava" opacity="0" style="transition: opacity 0.6s ease;">
+          <path d="M 160 155 Q 145 130 120 145 Q 100 160 95 190" fill="none" stroke="#ff6b35" stroke-width="9" stroke-linecap="round" filter="url(#lavaGlow)" opacity="0.85">
+            <animate attributeName="d" values="M 160 155 Q 145 130 120 145 Q 100 160 95 190; M 160 155 Q 140 125 115 140 Q 90 155 85 185; M 160 155 Q 145 130 120 145 Q 100 160 95 190" dur="2.2s" repeatCount="indefinite"/>
+          </path>
+          <path d="M 240 155 Q 255 130 280 145 Q 300 160 305 190" fill="none" stroke="#ff8c42" stroke-width="8" stroke-linecap="round" filter="url(#lavaGlow)" opacity="0.8">
+            <animate attributeName="d" values="M 240 155 Q 255 130 280 145 Q 300 160 305 190; M 240 155 Q 260 125 285 140 Q 310 155 315 185; M 240 155 Q 255 130 280 145 Q 300 160 305 190" dur="1.9s" repeatCount="indefinite"/>
+          </path>
+          <path d="M 200 145 Q 195 110 200 85" fill="none" stroke="#ffaa55" stroke-width="7" stroke-linecap="round" filter="url(#lavaGlow)" opacity="0.75">
+            <animate attributeName="d" values="M 200 145 Q 195 110 200 85; M 200 145 Q 205 105 200 80; M 200 145 Q 195 110 200 85" dur="1.6s" repeatCount="indefinite"/>
+          </path>
         </g>
 
         <!-- heat shimmer -->
@@ -320,19 +398,11 @@
           <!-- outer ring -->
           <circle cx="50" cy="50" r="44" fill="rgba(10,8,7,0.9)" stroke="rgba(255,255,255,0.14)" stroke-width="1.8"/>
           
-          <!-- Zone arcs: Green (safe) → Yellow (warning) → Red (critical) -->
-          <!-- Full sweep is from -120° to +120° (240° total) -->
-          <!-- Green: first ~40%  |  Yellow: next ~30%  |  Red: last ~30% (roughly last week) -->
-          
-          <!-- Green zone -->
+          <!-- Zone arcs -->
           <path d="M 18.5 68.5 A 38 38 0 0 1 22 28" fill="none" 
                 stroke="#22c55e" stroke-width="8" stroke-linecap="butt" opacity="0.85"/>
-          
-          <!-- Yellow zone -->
           <path d="M 22 28 A 38 38 0 0 1 68 22" fill="none" 
                 stroke="#eab308" stroke-width="8" stroke-linecap="butt" opacity="0.85"/>
-          
-          <!-- Red zone -->
           <path d="M 68 22 A 38 38 0 0 1 81.5 68.5" fill="none" 
                 stroke="#ef4444" stroke-width="8" stroke-linecap="butt" opacity="0.9"/>
 
@@ -385,7 +455,7 @@
       </div>
     </div>
 
-    <div class="final-message" id="finalMsg">Tension released.</div>
+    <div class="final-message" id="finalMsg">ERUPTION COMPLETE.</div>
   </div>
 
   <script>
@@ -396,48 +466,48 @@
 
     const magma     = document.getElementById('magma');
     const statusEl  = document.getElementById('status');
+    const warningEl = document.getElementById('warning');
     const finalMsg  = document.getElementById('finalMsg');
     const main      = document.getElementById('main');
     const volcano   = document.getElementById('volcano');
     const needle    = document.getElementById('needle');
-    const gaugeArc  = document.getElementById('gaugeArc');
+    const overflowLava = document.getElementById('overflowLava');
 
     const daysEl    = document.getElementById('days');
     const hoursEl   = document.getElementById('hours');
     const minutesEl = document.getElementById('minutes');
     const secondsEl = document.getElementById('seconds');
 
-    // Status messages (cleaned ranges)
+    // 15 volcano-themed statuses
     function getStatus(daysLeft, hoursLeft) {
       const totalHours = daysLeft * 24 + hoursLeft;
 
-      if (totalHours <= 0)   return { text: "STATUS: Tension released.", cls: "imminent" };
-      if (totalHours <= 50)  return { text: "STATUS: Eruption imminent. Get inside.", cls: "imminent" };
-      if (daysLeft <= 2)     return { text: "STATUS: Explosion inevitable — massive tremors", cls: "critical" };
-      if (daysLeft <= 5)     return { text: "STATUS: Surface hardening, beginning to convulse", cls: "critical" };
-      if (daysLeft <= 8)     return { text: "STATUS: Threshold of tolerance approaching", cls: "critical" };
-      if (daysLeft <= 11)    return { text: "STATUS: Tension rising", cls: "" };
-      if (daysLeft <= 14)    return { text: "STATUS: Strain increasing", cls: "" };
-      if (daysLeft <= 17)    return { text: "STATUS: Pressure rising steadily", cls: "" };
-      return                       { text: "STATUS: Pressure stable", cls: "" };
+      if (totalHours <= 0)   return { text: "STATUS: Explosion complete. Tension released.", cls: "imminent" };
+      if (totalHours <= 36)  return { text: "STATUS: Eruption imminent. Get inside!", cls: "imminent" };
+      if (totalHours <= 72)  return { text: "STATUS: Critical overload — massive tremors", cls: "imminent" };
+      if (daysLeft <= 4)     return { text: "STATUS: Explosion inevitable. Surface rupturing.", cls: "critical" };
+      if (daysLeft <= 5)     return { text: "STATUS: Chamber at breaking point. Violent pulsing.", cls: "critical" };
+      if (daysLeft <= 6)     return { text: "STATUS: Surface hardening, beginning to convulse.", cls: "critical" };
+      if (daysLeft <= 8)     return { text: "STATUS: Deep tremors intensifying. Pressure surging.", cls: "critical" };
+      if (daysLeft <= 10)    return { text: "STATUS: Threshold of tolerance approaching.", cls: "critical" };
+      if (daysLeft <= 12)    return { text: "STATUS: Magma rising hard. Tension mounting.", cls: "" };
+      if (daysLeft <= 14)    return { text: "STATUS: Strain increasing. Chamber swelling.", cls: "" };
+      if (daysLeft <= 16)    return { text: "STATUS: Pressure rising steadily.", cls: "" };
+      if (daysLeft <= 18)    return { text: "STATUS: Slow buildup. Pressure accumulating.", cls: "" };
+      if (daysLeft <= 20)    return { text: "STATUS: Pressure beginning to climb.", cls: "" };
+      if (daysLeft <= 22)    return { text: "STATUS: Early signs of pressure.", cls: "" };
+      return                       { text: "STATUS: Pressure stable.", cls: "" };
     }
 
-    // Convert progress 0-1 into needle angle (-120° to +120°)
     function setNeedle(progress) {
-      const angle = -120 + (progress * 240); // full sweep
+      const angle = -120 + (progress * 240);
       needle.style.setProperty('--needle-angle', angle + 'deg');
       needle.style.transform = `rotate(${angle}deg)`;
     }
 
-    // Approximate arc for the colored progress (simplified)
-    function setArc(progress) {
-      // For visual simplicity we just change stroke color intensity via opacity / filter later
-      // A full path recalculation is complex; we rely on the needle as primary indicator
-      const intensity = 0.3 + progress * 0.7;
-      gaugeArc.style.opacity = intensity;
-    }
-
     let currentProgress = 0;
+    let isClicking = false;
+    let lastDays = 99;
 
     function update() {
       const now = new Date();
@@ -448,16 +518,22 @@
         hoursEl.textContent = "00";
         minutesEl.textContent = "00";
         secondsEl.textContent = "00";
-        statusEl.textContent = "STATUS: Tension released.";
+        statusEl.textContent = "STATUS: Explosion complete. Tension released.";
         statusEl.className = "status-line imminent";
         finalMsg.style.display = "block";
         document.getElementById('countdown').style.display = "none";
+        warningEl.classList.remove('show');
 
-        magma.setAttribute('y', 150);
-        magma.setAttribute('height', 210);
+        // Full eruption visual
+        magma.setAttribute('y', 130);
+        magma.setAttribute('height', 230);
+        overflowLava.setAttribute('opacity', '1');
         setNeedle(1);
-        main.className = "container tremor-heavy";
+        main.className = "container tremor-extreme";
         needle.classList.add('shaking');
+
+        // Strong permanent glow
+        document.querySelector('.volcano-svg').style.filter = 'drop-shadow(0 0 110px rgba(255, 90, 30, 0.95))';
         return;
       }
 
@@ -466,35 +542,38 @@
       const minutes = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
       const seconds = Math.floor((remaining % (1000 * 60)) / 1000);
 
+      // Always update the clock digits so seconds keep ticking
       daysEl.textContent    = String(days).padStart(2, '0');
       hoursEl.textContent   = String(hours).padStart(2, '0');
       minutesEl.textContent = String(minutes).padStart(2, '0');
       secondsEl.textContent = String(seconds).padStart(2, '0');
 
-      // Progress
+      lastDays = days;
+
+      // During a click animation, skip visual updates so the splash/shake isn't overwritten
+      if (isClicking) return;
+
+      // Progress (mostly linear, slight late acceleration)
       let progress = 1 - (remaining / totalMs);
       progress = Math.max(0, Math.min(1, progress));
       currentProgress = progress;
 
-      // Stronger visual curve in the last two weeks
       let visual = progress;
       if (days <= 14) {
-        // accelerate the fill in the final stretch
         const late = 1 - (days / 14);
-        visual = Math.min(1, progress + late * 0.25);
+        visual = Math.min(1, progress + late * 0.18);
       }
-      visual = Math.pow(visual, 0.68);
+      visual = Math.pow(visual, 0.72);
 
-      // Magma (adjusted for taller chamber)
+      // Magma level
       const minH = 32;
       const maxH = 210;
       const height = Math.round(minH + visual * (maxH - minH));
       magma.setAttribute('height', height);
       magma.setAttribute('y', 360 - height);
 
-      // Needle + arc
+      // Needle
       setNeedle(visual);
-      setArc(visual);
 
       // Status
       const st = getStatus(days, hours);
@@ -507,52 +586,78 @@
         }, 280);
       }
 
-      // Ambient tremor level
-      main.classList.remove('tremor-light', 'tremor-medium', 'tremor-heavy');
+      // Ambient tremor strength increases as pressure builds
+      main.classList.remove('tremor-light', 'tremor-medium', 'tremor-heavy', 'tremor-extreme');
       if (days <= 2) {
         main.classList.add('tremor-heavy');
         needle.classList.add('shaking');
       } else if (days <= 5) {
         main.classList.add('tremor-medium');
         needle.classList.add('shaking');
-      } else if (days <= 11) {
+      } else if (days <= 10) {
         main.classList.add('tremor-light');
         needle.classList.remove('shaking');
       } else {
         needle.classList.remove('shaking');
       }
+
+      // Glow intensifies with pressure
+      const glowStrength = 55 + visual * 55;
+      document.querySelector('.volcano-svg').style.filter =
+        `drop-shadow(0 0 ${glowStrength}px rgba(255, 95, 35, ${0.45 + visual * 0.4}))`;
     }
 
-    // Click / tap = temporary strong tremor burst
+    // Click / tap = temporary strong tremor + lava splash + warning
     volcano.addEventListener('click', () => {
-      // Force a strong temporary shake
-      main.classList.remove('tremor-light', 'tremor-medium', 'tremor-heavy');
-      main.classList.add('tremor-heavy');
+      if (isClicking) return;
+      isClicking = true;
+
+      const daysLeft = lastDays;
+      const shakeDuration = daysLeft <= 5 ? 3000 : 2000;
+
+      // Extreme temporary shake
+      main.classList.remove('tremor-light', 'tremor-medium', 'tremor-heavy', 'tremor-extreme');
+      main.classList.add('tremor-extreme');
       needle.classList.add('shaking');
 
-      // stronger click glow
-      const svg = document.querySelector('.volcano-svg');
-      svg.style.filter = 'drop-shadow(0 0 95px rgba(255, 110, 40, 0.85))';
+      // Warning message
+      warningEl.classList.add('show');
 
-      // After ~1 second, fully clear the temporary effects and restore ambient state
+      // Strong glow burst
+      const svg = document.querySelector('.volcano-svg');
+      svg.style.filter = 'drop-shadow(0 0 120px rgba(255, 80, 20, 1))';
+
+      // Lava splash — surge magma up high then settle
+      const currentH = parseFloat(magma.getAttribute('height')) || 80;
+      const splashH = Math.min(240, currentH + 90);
+      magma.setAttribute('height', splashH);
+      magma.setAttribute('y', 360 - splashH);
+
+      // Brief overflow flash
+      overflowLava.setAttribute('opacity', '0.85');
+
       setTimeout(() => {
+        // Settle back
+        overflowLava.setAttribute('opacity', '0');
+        warningEl.classList.remove('show');
         svg.style.filter = '';
-        main.classList.remove('tremor-light', 'tremor-medium', 'tremor-heavy');
+        main.classList.remove('tremor-light', 'tremor-medium', 'tremor-heavy', 'tremor-extreme');
         needle.classList.remove('shaking');
-        update(); // put back the correct ambient tremor (if any)
-      }, 1100);
+        isClicking = false;
+        update(); // restore correct ambient state + magma level
+      }, shakeDuration);
     });
 
-    // Particles
+    // Particles — denser
     function createParticles() {
       const container = document.getElementById('particles');
-      for (let i = 0; i < 20; i++) {
+      for (let i = 0; i < 28; i++) {
         const p = document.createElement('div');
         p.className = 'particle';
         p.style.left = Math.random() * 100 + '%';
-        p.style.animationDuration = (7 + Math.random() * 13) + 's';
-        p.style.animationDelay = (Math.random() * 9) + 's';
-        p.style.width = p.style.height = (1.5 + Math.random() * 2.8) + 'px';
+        p.style.animationDuration = (6 + Math.random() * 14) + 's';
+        p.style.animationDelay = (Math.random() * 10) + 's';
+        p.style.width = p.style.height = (1.4 + Math.random() * 3.2) + 'px';
         container.appendChild(p);
       }
     }
