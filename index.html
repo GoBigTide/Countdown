@@ -66,14 +66,13 @@
     }
 
     h1 {
-      font-size: clamp(1.15rem, 4.5vw, 1.6rem);
+      font-size: clamp(1.25rem, 5vw, 1.7rem);
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       margin-bottom: 0.55rem;
       color: var(--text);
-      white-space: normal;
-      line-height: 1.25;
+      white-space: nowrap;
     }
 
     .status-line {
@@ -275,9 +274,9 @@
   <div class="particles" id="particles"></div>
 
   <div class="container" id="main">
-    <h1 id="mainTitle">COUNTDOWN TO ERUPTION</h1>
+    <h1>COUNTDOWN TO ERUPTION</h1>
     <div class="status-line" id="status">STATUS: Pressure stable</div>
-    <div class="warning-line" id="warning">WARNING! THROBBING DETECTED!</div>
+    <div class="warning-line" id="warning">WARNING! WARNING! WARNING!</div>
 
     <div class="volcano-wrap" id="volcano">
       <!-- SVG volcano -->
@@ -449,6 +448,32 @@
               dur="1.9s" repeatCount="indefinite"/>
           </path>
 
+          <!-- Center upward plume -->
+          <path d="M 200 148 C 192 120, 208 120, 200 90"
+                fill="none" stroke="#ff4500" stroke-width="14" stroke-linecap="round" opacity="0.3" filter="url(#lavaGlow)">
+            <animate attributeName="d" values="
+              M 200 148 C 192 120, 208 120, 200 90;
+              M 200 148 C 188 115, 212 115, 200 85;
+              M 200 148 C 192 120, 208 120, 200 90"
+              dur="1.7s" repeatCount="indefinite"/>
+          </path>
+          <path d="M 200 148 C 194 125, 206 125, 200 100"
+                fill="none" stroke="#ff9a4a" stroke-width="7" stroke-linecap="round" opacity="0.85" filter="url(#lavaGlow)">
+            <animate attributeName="d" values="
+              M 200 148 C 194 125, 206 125, 200 100;
+              M 200 148 C 190 118, 210 118, 200 95;
+              M 200 148 C 194 125, 206 125, 200 100"
+              dur="1.7s" repeatCount="indefinite"/>
+          </path>
+          <path d="M 200 148 C 196 130, 204 130, 200 110"
+                fill="none" stroke="#ffdd88" stroke-width="3.2" stroke-linecap="round" opacity="0.9">
+            <animate attributeName="d" values="
+              M 200 148 C 196 130, 204 130, 200 110;
+              M 200 148 C 193 124, 207 124, 200 105;
+              M 200 148 C 196 130, 204 130, 200 110"
+              dur="1.5s" repeatCount="indefinite"/>
+          </path>
+
           <!-- Extra side drips for more chaos -->
           <path d="M 170 150 C 160 140, 155 155, 148 175"
                 fill="none" stroke="#ff6b35" stroke-width="5" stroke-linecap="round" opacity="0.7" filter="url(#lavaGlow)">
@@ -537,7 +562,7 @@
       </div>
     </div>
 
-    <div class="final-message" id="finalMsg">YOU'RE HOME! PREPARE FOR AFTERSHOCKS!</div>
+    <div class="final-message" id="finalMsg">ERUPTION COMPLETE.</div>
   </div>
 
   <script>
@@ -566,21 +591,16 @@
     function getStatus(daysLeft, hoursLeft) {
       const totalHours = daysLeft * 24 + hoursLeft;
 
-      if (totalHours <= 0)   return { text: "STATUS: Explosion complete. All tension released. Prepare for aftershocks!", cls: "imminent" };
+      if (totalHours <= 0)   return { text: "STATUS: Explosion complete. Tension released.", cls: "imminent" };
       if (totalHours <= 36)  return { text: "STATUS: Eruption imminent. Get inside!", cls: "imminent" };
-      if (daysLeft <= 2)     return { text: "STATUS: Violent pulsing. Ready to break open.", cls: "imminent" };
-      if (daysLeft <= 3)     return { text: "STATUS: About to rupture. Holding by a thread.", cls: "critical" };
-      if (daysLeft <= 4)     return { text: "STATUS: Pressure critical. Walls trembling hard.", cls: "critical" };
-      if (daysLeft <= 5)     return { text: "STATUS: Critical overload. Massive internal tremors.", cls: "critical" };
-      if (daysLeft <= 6)     return { text: "STATUS: Explosion inevitable. Surface rupturing.", cls: "critical" };
-      if (daysLeft <= 7)     return { text: "STATUS: Chamber at breaking point. Walls straining.", cls: "critical" };
-      if (daysLeft <= 8)     return { text: "STATUS: Surface convulsing. Violent internal pulsing.", cls: "critical" };
-      if (daysLeft <= 9)     return { text: "STATUS: Chamber throbbing. Pressure climbing fast.", cls: "critical" };
-      if (daysLeft <= 10)    return { text: "STATUS: Surface starting to convulse. Heat building.", cls: "critical" };
-      if (daysLeft <= 11)    return { text: "STATUS: Deep tremors intensifying. Pressure surging hard.", cls: "" };
-      if (daysLeft <= 12)    return { text: "STATUS: Threshold of tolerance. Walls beginning to yield.", cls: "" };
-      if (daysLeft <= 13)    return { text: "STATUS: Magma rising with force. Tension mounting.", cls: "" };
-      if (daysLeft <= 14)    return { text: "STATUS: Strain increasing. Chamber swelling hard.", cls: "" };
+      if (totalHours <= 72)  return { text: "STATUS: Critical overload — massive tremors", cls: "imminent" };
+      if (daysLeft <= 4)     return { text: "STATUS: Explosion inevitable. Surface rupturing.", cls: "critical" };
+      if (daysLeft <= 5)     return { text: "STATUS: Chamber at breaking point. Violent pulsing.", cls: "critical" };
+      if (daysLeft <= 6)     return { text: "STATUS: Surface hardening, beginning to convulse.", cls: "critical" };
+      if (daysLeft <= 8)     return { text: "STATUS: Deep tremors intensifying. Pressure surging.", cls: "critical" };
+      if (daysLeft <= 10)    return { text: "STATUS: Threshold of tolerance approaching.", cls: "critical" };
+      if (daysLeft <= 12)    return { text: "STATUS: Magma rising hard. Tension mounting.", cls: "" };
+      if (daysLeft <= 14)    return { text: "STATUS: Strain increasing. Chamber swelling.", cls: "" };
       if (daysLeft <= 16)    return { text: "STATUS: Pressure rising steadily.", cls: "" };
       if (daysLeft <= 18)    return { text: "STATUS: Slow buildup. Pressure accumulating.", cls: "" };
       if (daysLeft <= 20)    return { text: "STATUS: Pressure beginning to climb.", cls: "" };
@@ -632,10 +652,9 @@
         hoursEl.textContent = "00";
         minutesEl.textContent = "00";
         secondsEl.textContent = "00";
-        statusEl.textContent = "STATUS: Explosion complete. All tension released. Prepare for aftershocks!";
+        statusEl.textContent = "STATUS: Explosion complete. Tension released.";
         statusEl.className = "status-line imminent";
-        document.getElementById('mainTitle').textContent = "YOU'RE HOME! PREPARE FOR AFTERSHOCKS!";
-        finalMsg.style.display = "none";
+        finalMsg.style.display = "block";
         document.getElementById('countdown').style.display = "none";
         warningEl.classList.remove('show');
 
@@ -732,6 +751,9 @@
       main.classList.remove('tremor-light', 'tremor-medium', 'tremor-heavy', 'tremor-extreme');
       main.classList.add('tremor-extreme');
       needle.classList.add('shaking');
+
+      // Redline the gauge almost to the max
+      setNeedle(0.97);
 
       // Warning message
       warningEl.classList.add('show');
