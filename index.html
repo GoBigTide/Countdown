@@ -567,10 +567,10 @@
       const totalHours = daysLeft * 24 + hoursLeft;
 
       if (totalHours <= 0)   return { text: "STATUS: Explosion complete. All tension released. Prepare for aftershocks!", cls: "imminent" };
-      if (totalHours <= 36)  return { text: "STATUS: Eruption imminent. Get inside!", cls: "imminent" };
-      if (daysLeft <= 2)     return { text: "STATUS: Violent pulsing. Ready to break open.", cls: "imminent" };
-      if (daysLeft <= 3)     return { text: "STATUS: About to rupture. Holding by a thread.", cls: "critical" };
-      if (daysLeft <= 4)     return { text: "STATUS: Pressure critical. Walls trembling hard.", cls: "critical" };
+      if (totalHours <= 36)  return { text: "STATUS: Eruption imminent. Need to get inside!", cls: "imminent" };
+      if (daysLeft <= 2)     return { text: "STATUS: Violent pulsing. Shaft bulging.", cls: "imminent" };
+      if (daysLeft <= 3)     return { text: "STATUS: About to break open. Eruption inevitable.", cls: "critical" };
+      if (daysLeft <= 4)     return { text: "STATUS: Pressure critical. Surface trembling hard.", cls: "critical" };
       if (daysLeft <= 5)     return { text: "STATUS: Critical overload. Massive internal tremors.", cls: "critical" };
       if (daysLeft <= 6)     return { text: "STATUS: Explosion inevitable. Surface rupturing.", cls: "critical" };
       if (daysLeft <= 7)     return { text: "STATUS: Chamber at breaking point. Walls straining.", cls: "critical" };
@@ -632,7 +632,7 @@
         hoursEl.textContent = "00";
         minutesEl.textContent = "00";
         secondsEl.textContent = "00";
-        statusEl.textContent = "STATUS: Explosion complete. All tension released. Prepare for aftershocks!";
+        statusEl.textContent = "STATUS: Explosion complete. All tension released!";
         statusEl.className = "status-line imminent";
         document.getElementById('mainTitle').textContent = "YOU'RE HOME! PREPARE FOR AFTERSHOCKS!";
         finalMsg.style.display = "none";
